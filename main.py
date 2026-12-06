@@ -32,6 +32,8 @@ sizes 62-195 bytes (median 122). Our best judge score so far 0.7084
 ("Typo", one word). The gap is judge appeal alone: idea specificity,
 not size. This pick sits at 119 bytes, inside the winning band, and on
 an exact rate tie the smaller text wins, so every wasted word was cut.
+On a tie the earlier receipt also wins, so the entry goes in as soon
+as it is verified, not held for further polishing.
 
 Why the pick wins: the typo is in 'sudo' — one letter from a command
 that can delete production — so 47 tabs is suddenly a proportionate
@@ -106,6 +108,8 @@ def gate(data):
     assert text.strip(), "gate: whitespace only"
     assert "\n" not in text, "gate: must be one line"
     assert not text.endswith("\n"), "gate: no trailing newline"
+    assert text == text.strip(), "gate: no leading/trailing whitespace"
+    assert len(text.encode("utf-8")) <= 200, "gate: at most 200 bytes"
     return text
 
 
